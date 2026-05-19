@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашка по органам дыхания | Для Алины Александровны</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #1a1a2e, #16213e);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Парящие частицы на фоне */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 64, 129, 0.15) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(255, 107, 107, 0.1) 2px, transparent 2px),
+                radial-gradient(circle at 50% 50%, rgba(255, 179, 198, 0.12) 1.5px, transparent 1.5px);
+            background-size: 80px 80px, 120px 120px, 100px 100px;
+            animation: particlesFloat 8s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes particlesFloat {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-30px) scale(1.1); opacity: 0.9; }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Цитата */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #ff4081;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: #b0b0b0;
+            font-size: 1.1em;
+            text-align: center;
+            line-height: 1.5;
+            position: relative;
+            animation: pulseBorder 2s ease-in-out infinite;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { border-left-color: #ff4081; box-shadow: 0 0 15px rgba(255, 64, 129, 0.1); }
+            50% { border-left-color: #ff6b6b; box-shadow: 0 0 25px rgba(255, 107, 107, 0.2); }
+        }
+
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            left: 12px;
+            top: -8px;
+            font-size: 3.5em;
+            color: #ff4081;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+            animation: quoteBob 3s ease-in-out infinite;
+        }
+
+        @keyframes quoteBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .quote-author {
+            display: block;
+            margin-top: 8px;
+            color: #ffb3c6;
+            font-weight: bold;
+            font-style: normal;
+            font-size: 0.95em;
+            animation: glowText 2s ease-in-out infinite;
+        }
+
+        @keyframes glowText {
+            0%, 100% { text-shadow: 0 0 5px rgba(255, 179, 198, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(255, 64, 129, 0.7); }
+        }
+
+        /* Заголовки */
+        .header-message {
+            background: linear-gradient(135deg, #ff6b6b, #ff4081, #ff6b6b);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            font-size: 2em;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            animation: rainbowShift 4s ease infinite, titleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .sub-message {
+            text-align: center;
+            color: #ffb3c6;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            animation: gentlePulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .heart-emoji {
+            display: inline-block;
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+        }
+
+        /* Таблица */
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            animation: tableGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes tableGlow {
+            0%, 100% { box-shadow: 0 15px 40px rgba(255, 64, 129, 0.2); }
+            50% { box-shadow: 0 15px 50px rgba(255, 107, 107, 0.35); }
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #ff6b6b, #ff4081);
+            position: sticky;
+            top: 0;
+        }
+
+        th {
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85em;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            vertical-align: top;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            animation: fadeInRow 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        tbody tr:nth-child(1) { animation-delay: 0.1s; }
+        tbody tr:nth-child(2) { animation-delay: 0.2s; }
+        tbody tr:nth-child(3) { animation-delay: 0.3s; }
+        tbody tr:nth-child(4) { animation-delay: 0.4s; }
+        tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInRow {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255, 64, 129, 0.2);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .organ-name {
+            font-weight: 700;
+            color: #ffb3c6;
+            font-size: 1em;
+            white-space: nowrap;
+            animation: organHighlight 4s ease-in-out infinite;
+        }
+
+        @keyframes organHighlight {
+            0%, 100% { color: #ffb3c6; }
+            50% { color: #ff6b6b; }
+        }
+
+        /* Нижняя надпись */
+        .footer-note {
+            text-align: center;
+            margin-top: 25px;
+            color: #ff6b6b;
+            font-size: 1.1em;
+            font-weight: bold;
+            animation: shakeText 0.6s ease-in-out infinite;
+            text-shadow: 0 0 15px rgba(255, 107, 107, 0.6);
+        }
+
+        @keyframes shakeText {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px) rotate(-1deg); }
+            75% { transform: translateX(3px) rotate(1deg); }
+        }
+
+        /* Адаптив под телефон */
+        @media (max-width: 768px) {
+            .header-message {
+                font-size: 1.5em;
+            }
+
+            .sub-message {
+                font-size: 1em;
+            }
+
+            .quote-box {
+                font-size: 0.95em;
+                padding: 12px 15px;
+            }
+
+            .quote-box::before {
+                font-size: 2.5em;
+                left: 8px;
+                top: -5px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.8em;
+            }
+
+            th {
+                font-size: 0.7em;
+                letter-spacing: 0.5px;
+            }
+
+            .organ-name {
+                font-size: 0.85em;
+            }
+
+            .footer-note {
+                font-size: 0.95em;
+            }
+
+            table {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-message {
+                font-size: 1.3em;
+            }
+
+            .sub-message {
+                font-size: 0.9em;
+            }
+
+            .quote-box {
+                font-size: 0.8em;
+                padding: 10px 12px;
+            }
+
+            .quote-box::before {
+                font-size: 2em;
+                left: 5px;
+                top: -3px;
+            }
+
+            th, td {
+                padding: 8px 6px;
+                font-size: 0.7em;
+                line-height: 1.3;
+            }
+
+            th {
+                font-size: 0.65em;
+            }
+
+            .organ-name {
+                font-size: 0.75em;
+            }
+
+            .footer-note {
+                font-size: 0.85em;
+            }
+
+            .table-wrapper {
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ЦИТАТА -->
+        <div class="quote-box">
+            "Я заебался эту хуйню писать, сука зачем я только принял это решение"
+            <span class="quote-author">— Олег Программистович</span>
+        </div>
+
+        <!-- ЗАГОЛОВКИ -->
+        <h1 class="header-message">САЙТ С ДОМАШКОЙ ЛОЛ</h1>
+        <p class="sub-message">ДЛЯ АЛИНЫ АЛЕКСАНДРОВНЫ <span class="heart-emoji">&lt;3</span></p>
+
+        <!-- ТАБЛИЦА -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название органа</th>
+                        <th>Особенность строения</th>
+                        <th>Функция</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="organ-name">1. Нос</td>
+                        <td>Состоит из наружного носа и носовой полости, разделённой перегородкой. Слизистая оболочка покрыта мерцательным эпителием с ресничками, имеет густую сеть кровеносных капилляров и волоски в преддверии.</td>
+                        <td>Согревание, увлажнение и очищение вдыхаемого воздуха от пыли и микроорганизмов. Обоняние (восприятие запахов). Участие в формировании тембра голоса (резонатор).</td>
+                    </tr>
+                    <tr>
+                        <td class="organ-name">2. Гортань</td>
+                        <td>Образована хрящами (щитовидный, перстневидный, надгортанный и др.), соединёнными связками и мышцами. Внутри расположены голосовые связки, между которыми находится голосовая щель. Вход в гортань прикрывается надгортанником.</td>
+                        <td>Проведение воздуха из носоглотки в трахею. Голосообразование (вибрация голосовых связок). Защита нижних дыхательных путей от попадания пищи (надгортанник перекрывает вход при глотании).</td>
+                    </tr>
+                    <tr>
+                        <td class="organ-name">3. Трахея</td>
+                        <td>Трубка длиной 10–12 см, состоящая из 16–20 незамкнутых хрящевых полуколец, соединённых связками. Задняя стенка мягкая (перепончатая), прилегает к пищеводу. Изнутри выстлана слизистой с мерцательным эпителием.</td>
+                        <td>Проведение воздуха от гортани к бронхам. Продолжение очищения, увлажнения и согревания воздуха за счёт работы реснитчатого эпителия и слизистых желёз.</td>
+                    </tr>
+                    <tr>
+                        <td class="organ-name">4. Бронхи</td>
+                        <td>Главные бронхи отходят от трахеи и ветвятся на долевые, сегментарные и более мелкие бронхи, образуя бронхиальное дерево. Стенки содержат хрящевые кольца (в крупных) и гладкую мышечную ткань, которая преобладает в мелких бронхах.</td>
+                        <td>Проведение и распределение воздуха по долям и сегментам лёгких. Регуляция просвета (за счёт гладких мышц). Дальнейшая очистка воздуха от загрязнений.</td>
+                    </tr>
+                    <tr>
+                        <td class="organ-name">5. Лёгкие</td>
+                        <td>Парные органы конусовидной формы, покрытые плеврой. Состоят из долей (правое — 3, левое — 2). Основная структурная единица — ацинус, включающий альвеолы — микроскопические пузырьки, оплетённые густой сетью капилляров. Общая площадь альвеол достигает 100–120 м².</td>
+                        <td>Газообмен между вдыхаемым воздухом и кровью (диффузия O₂ в кровь и CO₂ из крови). Регуляция водного баланса и теплообмена. Участие в иммунной защите.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- НИЖНЯЯ НАДПИСЬ -->
+        <p class="footer-note">Саймон хуесос кста)</p>
+
+    </div>
+</body>
+</html>
